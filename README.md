@@ -32,7 +32,7 @@
 
 ## 작동 방식
 
-사용자가 화면 문구, FAQ, 공지, 상품 안내, synthetic draft copy, 공개 URL을 제공합니다. 스킬은 공개 자료와 사용자 제공 문서만 사용해 6축 findings JSON을 만들고, `score.py`가 결정론적 판정 JSON을 생성합니다.
+사용자가 화면 문구, FAQ, 공지, 상품 안내, 테스트용 초안 문구, 공개 URL을 제공합니다. 스킬은 공개 자료와 사용자 제공 문서만 사용해 6축 findings JSON을 만들고, `score.py`가 결정론적 판정 JSON을 생성합니다.
 
 일반 Codex 질문과 달리 답변의 목표는 운영자·소비자보호·준법 검토용 고지 QA 리포트입니다. 투자자에게 특정 투자 행동을 권하거나 금융상품의 수익성과 안전성을 판단하지 않습니다.
 
@@ -84,14 +84,14 @@ python -m json.tool .\examples\investor-disclosure-findings.json
 src/
 README.md
 logs/
-```
-
-가능하면 포함:
-
-```text
 examples/
 .agents/plugins/marketplace.json
-research/
+```
+
+### 선택 포함
+
+```text
+research/  # 실제 폴더가 있을 때만
 ```
 
 ### 제출 ZIP 제외
@@ -120,3 +120,4 @@ E2E 로그
 ```
 
 기존 로그와 새 로그를 삭제, 요약, 편집하지 않습니다.
+기존 `submission.zip`이 새 zip 내부에 중첩 포함되지 않도록 합니다.
